@@ -3,7 +3,7 @@
 > **水印引擎** —— 显式文字 / 图片隐写 / 盲水印溯源，三种技术成对提供「打 + 验」。
 > 边界一句话：**只做「怎么打、怎么验」，不决定何时打、不存台账。**
 
-安全线四层能力栈的溯源层。同族：`z-sense` · `z-mask` · `z-audit` · `z-security`（编排）。
+安全线四层能力栈的溯源层。同族：`z-security-sense` · `z-mask` · `z-audit` · `z-security`（编排）。
 
 立项文档：lead `002_项目需求/001_特性需求/015_z-security_数据安全线`。
 
@@ -211,7 +211,7 @@ embed ⇒ POST 落台账 ⇒ extract ⇒ GET 反查命中、幂等只留一条�
 | [z-schedule](https://github.com/z-opc-foundation/z-schedule) | 分布式任务调度中枢（对标 XXL-Job）——选主 + 时间环排期，starter 嵌入宿主 |
 | [z-script](https://github.com/z-opc-foundation/z-script) | 多 DSL 脚本平台 + Mock 平台——沙箱执行/版本灰度/可注册 MCP Tool，starter 内嵌 |
 | [z-security](https://github.com/z-opc-foundation/z-security) | 数据安全域编排层——场景→策略→识别→脱敏→水印→审计 四段流水线编排 |
-| [z-sense](https://github.com/z-opc-foundation/z-sense) | 敏感识别与分类分级引擎——数据安全线底座（规则目录 + 可插拔识别器 + 分类分级） |
+| [z-security-sense](https://github.com/z-opc-foundation/z-security-sense) | 敏感识别与分类分级引擎——数据安全线底座（规则目录 + 可插拔识别器 + 分类分级） |
 | [z-skill](https://github.com/z-opc-foundation/z-skill) | Skill 平台聚合器——归一化各家 Skill 形状，再按各家 API 形状发回 |
 | [z-surl](https://github.com/z-opc-foundation/z-surl) | 短网址服务——短码生成/解析/命中统计，starter 一行集成 |
 | [z-task](https://github.com/z-opc-foundation/z-task) | 任务协作平台——项目空间/看板/任务卡片（看板范式，对标 Trello·Teambition） |
