@@ -1,9 +1,9 @@
 /**
- * z-watermark API client：走 /z-team/api/watermark/** 面（水印：embed/extract/trace）。
+ * z-security-watermark API client：走 /z-team/api/watermark/** 面（水印：embed/extract/trace）。
  */
 import {createRequest} from '@yuku123/z-frontend-common'
 
-const request = createRequest({baseURL: '', tokenKey: 'zwatermark_token'})
+const request = createRequest({baseURL: '', tokenKey: 'z_security_watermark_token'})
 
 export default request
 

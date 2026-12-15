@@ -1,4 +1,4 @@
-package com.zifang.z.watermark.web.config;
+package com.zifang.z.security.watermark.web.config;
 
 /**
  * 本域健康标识（装配层轻量 bean，供探活与日志使用）。

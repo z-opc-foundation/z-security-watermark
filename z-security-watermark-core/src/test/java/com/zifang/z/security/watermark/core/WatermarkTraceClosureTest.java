@@ -1,13 +1,13 @@
-package com.zifang.z.watermark.core;
+package com.zifang.z.security.watermark.core;
 
-import com.zifang.z.watermark.core.domain.WatermarkPayload;
-import com.zifang.z.watermark.core.domain.WatermarkTrace;
-import com.zifang.z.watermark.core.domain.WatermarkType;
-import com.zifang.z.watermark.core.service.WatermarkService;
-import com.zifang.z.watermark.core.spi.WatermarkTraceQuery;
-import com.zifang.z.watermark.core.spi.WatermarkTraceRecorder;
-import com.zifang.z.watermark.core.spi.WatermarkTraceUnavailableException;
-import com.zifang.z.watermark.core.support.WatermarkTraceIds;
+import com.zifang.z.security.watermark.core.domain.WatermarkPayload;
+import com.zifang.z.security.watermark.core.domain.WatermarkTrace;
+import com.zifang.z.security.watermark.core.domain.WatermarkType;
+import com.zifang.z.security.watermark.core.service.WatermarkService;
+import com.zifang.z.security.watermark.core.spi.WatermarkTraceQuery;
+import com.zifang.z.security.watermark.core.spi.WatermarkTraceRecorder;
+import com.zifang.z.security.watermark.core.spi.WatermarkTraceUnavailableException;
+import com.zifang.z.security.watermark.core.support.WatermarkTraceIds;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

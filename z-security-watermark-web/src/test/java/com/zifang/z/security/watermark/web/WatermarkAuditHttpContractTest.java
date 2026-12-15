@@ -1,15 +1,15 @@
-package com.zifang.z.watermark.web;
+package com.zifang.z.security.watermark.web;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
-import com.zifang.z.watermark.core.domain.WatermarkPayload;
-import com.zifang.z.watermark.core.domain.WatermarkTrace;
-import com.zifang.z.watermark.core.domain.WatermarkType;
-import com.zifang.z.watermark.core.service.WatermarkService;
-import com.zifang.z.watermark.core.spi.WatermarkTraceUnavailableException;
-import com.zifang.z.watermark.web.client.AuditTraceHttpClient;
+import com.zifang.z.security.watermark.core.domain.WatermarkPayload;
+import com.zifang.z.security.watermark.core.domain.WatermarkTrace;
+import com.zifang.z.security.watermark.core.domain.WatermarkType;
+import com.zifang.z.security.watermark.core.service.WatermarkService;
+import com.zifang.z.security.watermark.core.spi.WatermarkTraceUnavailableException;
+import com.zifang.z.security.watermark.web.client.AuditTraceHttpClient;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -32,7 +32,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * ★★ z-watermark ↔ z-audit **真实 HTTP 往返闭环**（M2 #22）。
+ * ★★ z-security-watermark ↔ z-audit **真实 HTTP 往返闭环**（M2 #22）。
  *
  * <p><b>为什么必须单独测这一段</b>：本仓已有的
  * {@link WatermarkTraceE2ETest} 把审计域基址指向一个**没人监听的端口**

@@ -1,4 +1,4 @@
-package com.zifang.z.watermark.core.spi;
+package com.zifang.z.security.watermark.core.spi;
 
 /**
  * 水印溯源台账不可用异常。

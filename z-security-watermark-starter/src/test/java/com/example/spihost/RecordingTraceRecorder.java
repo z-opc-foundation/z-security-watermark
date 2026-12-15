@@ -1,7 +1,7 @@
 package com.example.spihost;
 
-import com.zifang.z.watermark.core.domain.WatermarkTrace;
-import com.zifang.z.watermark.core.spi.WatermarkTraceRecorder;
+import com.zifang.z.security.watermark.core.domain.WatermarkTrace;
+import com.zifang.z.security.watermark.core.spi.WatermarkTraceRecorder;
 
 /**
  * 记录型溯源写入出口：宿主自己的实现，不引用 starter 的任何装配类。

@@ -6,12 +6,12 @@
 
     <parent>
         <groupId>io.github.yuku123</groupId>
-        <artifactId>z-watermark</artifactId>
+        <artifactId>z-security-watermark</artifactId>
         <version>${revision}</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
-    <artifactId>z-watermark-web</artifactId>
+    <artifactId>z-security-watermark-web</artifactId>
     <name>水印引擎 :: web</name>
     <packaging>jar</packaging>
 
@@ -25,7 +25,7 @@
         </dependency>
         <dependency>
             <groupId>io.github.yuku123</groupId>
-            <artifactId>z-watermark-core</artifactId>
+            <artifactId>z-security-watermark-core</artifactId>
             <version>${project.version}</version>
         </dependency>
         <!-- 引擎装配在 starter 里（M2 #23 拆分）：web 只保留管控面（控制器 + 健康检查 + 数据源
@@ -33,7 +33,7 @@
              且 starter 会自动接上本模块提供的 AuditTraceHttpClient（溯源闭环）。 -->
         <dependency>
             <groupId>io.github.yuku123</groupId>
-            <artifactId>z-watermark-starter</artifactId>
+            <artifactId>z-security-watermark-starter</artifactId>
             <version>${project.version}</version>
         </dependency>
         <!-- ModuleDataSourceTemplate 所在：z.base.db.* 键名模式的权威实现。 -->

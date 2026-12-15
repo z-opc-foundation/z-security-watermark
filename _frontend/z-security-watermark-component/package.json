@@ -1,7 +1,7 @@
 {
-  "name": "@yuku123/z-watermark-component",
+  "name": "@yuku123/z-security-watermark-component",
   "version": "0.1.0",
-  "description": "z-watermark 可复用前端组件：水印嵌入与溯源查询（embed/extract/trace；lead 005 §9）",
+  "description": "z-security-watermark 可复用前端组件：水印嵌入与溯源查询（embed/extract/trace；lead 005 §9）",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",

@@ -1,12 +1,12 @@
-package com.zifang.z.watermark.core.service;
+package com.zifang.z.security.watermark.core.service;
 
-import com.zifang.z.watermark.core.domain.WatermarkPayload;
-import com.zifang.z.watermark.core.domain.WatermarkTrace;
-import com.zifang.z.watermark.core.domain.WatermarkType;
-import com.zifang.z.watermark.core.spi.WatermarkTraceQuery;
-import com.zifang.z.watermark.core.spi.WatermarkTraceRecorder;
-import com.zifang.z.watermark.core.spi.Watermarker;
-import com.zifang.z.watermark.core.support.WatermarkTraceIds;
+import com.zifang.z.security.watermark.core.domain.WatermarkPayload;
+import com.zifang.z.security.watermark.core.domain.WatermarkTrace;
+import com.zifang.z.security.watermark.core.domain.WatermarkType;
+import com.zifang.z.security.watermark.core.spi.WatermarkTraceQuery;
+import com.zifang.z.security.watermark.core.spi.WatermarkTraceRecorder;
+import com.zifang.z.security.watermark.core.spi.Watermarker;
+import com.zifang.z.security.watermark.core.support.WatermarkTraceIds;
 
 import java.util.EnumMap;
 import java.util.Map;
@@ -240,7 +240,7 @@ public class WatermarkService {
                 return TraceLookupResult.notFound("台账中没有该追踪码的记录");
             }
             return TraceLookupResult.found(found);
-        } catch (com.zifang.z.watermark.core.spi.WatermarkTraceUnavailableException e) {
+        } catch (com.zifang.z.security.watermark.core.spi.WatermarkTraceUnavailableException e) {
             return TraceLookupResult.unavailable(e.getMessage());
         } catch (RuntimeException e) {
             return TraceLookupResult.unavailable("溯源台账查询异常：" + e.getMessage());

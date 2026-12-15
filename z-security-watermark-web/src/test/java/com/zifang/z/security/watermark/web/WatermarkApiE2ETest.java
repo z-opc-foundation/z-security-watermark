@@ -1,4 +1,4 @@
-package com.zifang.z.watermark.web;
+package com.zifang.z.security.watermark.web;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -28,9 +28,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @SpringBootTest(
         webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties = {
-                "z.base.db.watermark.url=jdbc:h2:mem:zwm_e2e;MODE=MySQL;DB_CLOSE_DELAY=-1",
-                "z.base.db.watermark.username=sa",
-                "z.base.db.watermark.password="
+                "z.base.db.security-watermark.url=jdbc:h2:mem:zwm_e2e;MODE=MySQL;DB_CLOSE_DELAY=-1",
+                "z.base.db.security-watermark.username=sa",
+                "z.base.db.security-watermark.password="
         })
 class WatermarkApiE2ETest {
 

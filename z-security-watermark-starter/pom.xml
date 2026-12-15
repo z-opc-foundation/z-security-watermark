@@ -6,12 +6,12 @@
 
     <parent>
         <groupId>io.github.yuku123</groupId>
-        <artifactId>z-watermark</artifactId>
+        <artifactId>z-security-watermark</artifactId>
         <version>${revision}</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
-    <artifactId>z-watermark-starter</artifactId>
+    <artifactId>z-security-watermark-starter</artifactId>
     <name>水印引擎 :: starter</name>
     <packaging>jar</packaging>
 
@@ -20,7 +20,7 @@
     <dependencies>
         <dependency>
             <groupId>io.github.yuku123</groupId>
-            <artifactId>z-watermark-core</artifactId>
+            <artifactId>z-security-watermark-core</artifactId>
             <version>${project.version}</version>
         </dependency>
         <!-- 自动装配本体所在（@AutoConfiguration / @ConditionalOnMissingBean）。 -->

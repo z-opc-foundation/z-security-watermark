@@ -1,6 +1,6 @@
-package com.zifang.z.watermark.web.config;
+package com.zifang.z.security.watermark.web.config;
 
-import com.zifang.z.watermark.web.client.AuditTraceHttpClient;
+import com.zifang.z.security.watermark.web.client.AuditTraceHttpClient;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
@@ -9,12 +9,12 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 
 /**
- * z-watermark <b>管控面（web）自动装配</b>。
+ * z-security-watermark <b>管控面（web）自动装配</b>。
  *
  * <p><b>只管部署关切</b>：本域数据源 + 健康检查 + **溯源 SPI 的 HTTP 实现**。
- * <b>引擎装配已拆到 {@code z-watermark-starter}</b>（M2 #23）——
- * {@link com.zifang.z.watermark.core.service.WatermarkService} 由
- * {@code com.zifang.z.watermark.starter.config.WatermarkStarterAutoConfiguration} 提供，
+ * <b>引擎装配已拆到 {@code z-security-watermark-starter}</b>（M2 #23）——
+ * {@link com.zifang.z.security.watermark.core.service.WatermarkService} 由
+ * {@code com.zifang.z.security.watermark.starter.config.WatermarkStarterAutoConfiguration} 提供，
  * 本类不再重复定义。
  *
  * <p><b>★ 溯源闭环的接线方式（M2 #23 改）</b>：早先本类自己 {@code new WatermarkService()}
@@ -69,15 +69,15 @@ public class WatermarkAutoConfiguration {
     @Bean
     @ConditionalOnMissingBean
     public WatermarkHealthIndicator watermarkHealthIndicator() {
-        return new WatermarkHealthIndicator("z-watermark");
+        return new WatermarkHealthIndicator("z-security-watermark");
     }
 
     /**
      * 板块资产自上报声明 (4A 资产台账)。实际是否上报听宿主 z.ctc.asset.enabled
      * (z-ctc-asset-starter 装配层闸门), 本 bean 只挂声明, 缺 starter 依赖时也不受影响。
      */
-    @org.springframework.context.annotation.Bean("zwatermark_asset_manifest_provider")
-    public WatermarkAssetManifestProvider zwatermarkAssetManifestProvider() {
+    @org.springframework.context.annotation.Bean("z_security_watermark_asset_manifest_provider")
+    public WatermarkAssetManifestProvider zSecurityWatermarkAssetManifestProvider() {
         return new WatermarkAssetManifestProvider();
     }
 }

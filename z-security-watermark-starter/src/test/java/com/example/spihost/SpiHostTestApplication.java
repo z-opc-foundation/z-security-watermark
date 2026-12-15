@@ -1,6 +1,6 @@
 package com.example.spihost;
 
-import com.zifang.z.watermark.core.spi.WatermarkTraceQuery;
+import com.zifang.z.security.watermark.core.spi.WatermarkTraceQuery;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 

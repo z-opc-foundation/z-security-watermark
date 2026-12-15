@@ -1,4 +1,4 @@
-package com.zifang.z.watermark.web;
+package com.zifang.z.security.watermark.web;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -43,9 +43,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @SpringBootTest(
         webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties = {
-                "z.base.db.watermark.url=jdbc:h2:mem:zwm_trace_e2e;MODE=MySQL;DB_CLOSE_DELAY=-1",
-                "z.base.db.watermark.username=sa",
-                "z.base.db.watermark.password=",
+                "z.base.db.security-watermark.url=jdbc:h2:mem:zwm_trace_e2e;MODE=MySQL;DB_CLOSE_DELAY=-1",
+                "z.base.db.security-watermark.username=sa",
+                "z.base.db.security-watermark.password=",
                 // ★ 指向一个**没人监听的端口** ⇒ 台账必然不可用（验降级口径）。
                 "z.watermark.audit-base-url=http://127.0.0.1:1"
         })

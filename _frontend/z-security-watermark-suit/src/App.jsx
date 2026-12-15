@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AppLayout, ErrorBoundary } from '@yuku123/z-frontend-common'
-import { menuItems, routes, HomePage, LoginPage } from '@yuku123/z-watermark-component/pages'
+import { menuItems, routes, HomePage, LoginPage } from '@yuku123/z-security-watermark-component/pages'
 import { Result, Button } from 'antd'
 
 function NotFound() {
@@ -47,10 +47,10 @@ function ProtectedShell() {
     return (
         <AppLayout
             menuItems={menuItems}
-            appTitle="z-watermark 水印"
+            appTitle="z-security-watermark 水印"
             appVersion="0.1.0"
             appUser={user}
-            appIcon={{ icon: <div style={{ width: '100%', height: '100%', borderRadius: 8, background: 'linear-gradient(135deg, #0891b2, #0e7490)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700 }}>z</div>, color: '#0891b2', label: 'z-watermark 水印' }}
+            appIcon={{ icon: <div style={{ width: '100%', height: '100%', borderRadius: 8, background: 'linear-gradient(135deg, #0891b2, #0e7490)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700 }}>z</div>, color: '#0891b2', label: 'z-security-watermark 水印' }}
         />
     )
 }

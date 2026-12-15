@@ -1,8 +1,8 @@
-package com.zifang.z.watermark.core.service;
+package com.zifang.z.security.watermark.core.service;
 
-import com.zifang.z.watermark.core.domain.WatermarkPayload;
-import com.zifang.z.watermark.core.domain.WatermarkType;
-import com.zifang.z.watermark.core.spi.Watermarker;
+import com.zifang.z.security.watermark.core.domain.WatermarkPayload;
+import com.zifang.z.security.watermark.core.domain.WatermarkType;
+import com.zifang.z.security.watermark.core.spi.Watermarker;
 
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;

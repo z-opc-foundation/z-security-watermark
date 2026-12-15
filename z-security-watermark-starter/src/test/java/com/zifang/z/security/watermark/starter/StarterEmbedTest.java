@@ -1,11 +1,11 @@
-package com.zifang.z.watermark.starter;
+package com.zifang.z.security.watermark.starter;
 
 import com.example.embedhost.StarterHostTestApplication;
 import com.example.spihost.RecordingTraceRecorder;
 import com.example.spihost.SpiHostTestApplication;
-import com.zifang.z.watermark.core.domain.WatermarkPayload;
-import com.zifang.z.watermark.core.domain.WatermarkType;
-import com.zifang.z.watermark.core.service.WatermarkService;
+import com.zifang.z.security.watermark.core.domain.WatermarkPayload;
+import com.zifang.z.security.watermark.core.domain.WatermarkType;
+import com.zifang.z.security.watermark.core.service.WatermarkService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.WebApplicationType;
@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * z-watermark starter <b>嵌入式装配</b>验收（M2 #23）。
+ * z-security-watermark starter <b>嵌入式装配</b>验收（M2 #23）。
  *
  * <p>两个判据：
  * <ol>

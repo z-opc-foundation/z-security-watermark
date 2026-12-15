@@ -2,12 +2,12 @@
 
 ## 1. 运行形态
 
-`z-watermark-core` 是纯 Java 库（三种水印实现），编排层（z-security）按坐标直接依赖并在自己进程内调用，
-**不必起网络服务**。`z-watermark-web` 提供独立 REST 面（`ZWatermarkWebApplication`）：
+`z-security-watermark-core` 是纯 Java 库（三种水印实现），编排层（z-security）按坐标直接依赖并在自己进程内调用，
+**不必起网络服务**。`z-security-watermark-web` 提供独立 REST 面（`ZWatermarkWebApplication`）：
 
 | 项 | 值 |
 |---|---|
-| 端口 | `8096`（`server.port=${Z_WATERMARK_SERVER_PORT:8096}`） |
+| 端口 | `8096`（`server.port=${Z_SECURITY_WATERMARK_SERVER_PORT:8096}`） |
 | Java / 框架 | 17 / Spring Boot 3.3.13 火车（parent `z-boot-parent:1.2.0`） |
 | HTTP 面 | `POST /z-team/api/watermark/embed`（打，自带自检）· `POST /z-team/api/watermark/extract`（验）· `GET /api/watermark/health`（健康，**无 /z-team 前缀**） |
 | 自动装配 | `META-INF/spring/...AutoConfiguration.imports` → `WatermarkAutoConfiguration` |
@@ -15,26 +15,26 @@
 
 ## 2. 环境变量
 
-数据源键名模式 `z.base.db.watermark.*`（`ModuleDataSourceTemplate` 的权威前缀常量，缺省回落 `z.base.db.default.*`）。
+数据源键名模式 `z.base.db.security-watermark.*`（`ModuleDataSourceTemplate` 的权威前缀常量，缺省回落 `z.base.db.default.*`）。
 **凭据一律走环境变量注入，不落明文**（lead 008 凭证管理规范）。
 
 | 变量 | 默认 | 用途 |
 |---|---|---|
-| `Z_WATERMARK_SERVER_PORT` | `8096` | HTTP 端口 |
-| `Z_WATERMARK_DB_HOST` | `127.0.0.1` | 数据源主机 |
-| `Z_WATERMARK_DB_PORT` | `3306` | 数据源端口 |
-| `Z_WATERMARK_DB_NAME` | `oc` | 库名（安全线共用单库，同 z-trade / z-biz / z-opcs） |
-| `Z_WATERMARK_DB_USERNAME` | **空** | 必须注入，无默认值 |
-| `Z_WATERMARK_DB_PASSWORD` | **空** | 必须注入，无默认值 |
+| `Z_SECURITY_WATERMARK_SERVER_PORT` | `8096` | HTTP 端口 |
+| `Z_SECURITY_WATERMARK_DB_HOST` | `127.0.0.1` | 数据源主机 |
+| `Z_SECURITY_WATERMARK_DB_PORT` | `3306` | 数据源端口 |
+| `Z_SECURITY_WATERMARK_DB_NAME` | `oc` | 库名（安全线共用单库，同 z-trade / z-biz / z-opcs） |
+| `Z_SECURITY_WATERMARK_DB_USERNAME` | **空** | 必须注入，无默认值 |
+| `Z_SECURITY_WATERMARK_DB_PASSWORD` | **空** | 必须注入，无默认值 |
 
 连接池：`initial-size=2` / `min-idle=2` / `max-active=10`；`map-underscore-to-camel-case=true`。
 
-显式给 `z.base.db.watermark.url` 即切直连模式（绕开键名模式拼装），本地验收走这条路到 H2：
+显式给 `z.base.db.security-watermark.url` 即切直连模式（绕开键名模式拼装），本地验收走这条路到 H2：
 
 ```
-z.base.db.watermark.url=jdbc:h2:mem:zwm_e2e;MODE=MySQL;DB_CLOSE_DELAY=-1
-z.base.db.watermark.username=sa
-z.base.db.watermark.password=
+z.base.db.security-watermark.url=jdbc:h2:mem:zwm_e2e;MODE=MySQL;DB_CLOSE_DELAY=-1
+z.base.db.security-watermark.username=sa
+z.base.db.security-watermark.password=
 ```
 
 > ⚠ 本仓验收**全部在本地 H2 内存库**：不连生产 RDS、不在 `oc` 库建表、不对任何真实库写入。
@@ -54,8 +54,8 @@ M2 打通溯源台账后本仓才会需要「打水印 ↔ 追踪码」的关联
 ```bash
 export JAVA_HOME=/Users/zifang/Library/Java/JavaVirtualMachines/corretto-17.0.19/Contents/Home
 
-mvn -f z-watermark-core/pom.xml test   # 三种技术往返 + 幂等 + 容量不足不嵌入（用例数见 README）
-mvn -f z-watermark-web/pom.xml  test   # 端点验收（真起上下文）
+mvn -f z-security-watermark-core/pom.xml test   # 三种技术往返 + 幂等 + 容量不足不嵌入（用例数见 README）
+mvn -f z-security-watermark-web/pom.xml  test   # 端点验收（真起上下文）
 ```
 
 > ⚠ **必须 JDK 17**。本机默认 JDK 23 会让 Groovy 3.0.9 读不懂 class major 67 ⇒ **假红**。
@@ -66,7 +66,7 @@ mvn -f z-watermark-web/pom.xml  test   # 端点验收（真起上下文）
 
 ## 5. 起进程这件事的当前状态
 
-`z-watermark-web/pom.xml` **没有配 `spring-boot-maven-plugin`** —— 打出来的是普通 jar（无 repackage、无 `Main-Class`），
+`z-security-watermark-web/pom.xml` **没有配 `spring-boot-maven-plugin`** —— 打出来的是普通 jar（无 repackage、无 `Main-Class`），
 `mvn spring-boot:run` 与 `java -jar` 两条路**目前都走不通**。
 要独立部署成进程，需要补 repackage 插件与镜像资产，届时按 lead 002 规范落 `002_deploy/` 与 `003_script/`。
 

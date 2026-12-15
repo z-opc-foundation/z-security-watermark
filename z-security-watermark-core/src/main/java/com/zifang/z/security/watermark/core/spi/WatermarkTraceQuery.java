@@ -1,6 +1,6 @@
-package com.zifang.z.watermark.core.spi;
+package com.zifang.z.security.watermark.core.spi;
 
-import com.zifang.z.watermark.core.domain.WatermarkTrace;
+import com.zifang.z.security.watermark.core.domain.WatermarkTrace;
 
 /**
  * 水印溯源查询出口（SPI）。

@@ -1,4 +1,4 @@
-package com.zifang.z.watermark.web.config;
+package com.zifang.z.security.watermark.web.config;
 
 import com.baomidou.mybatisplus.extension.spring.MybatisSqlSessionFactoryBean;
 import com.zifang.z.boot.datasource.starter.ModuleDataSourceTemplate;
@@ -15,21 +15,21 @@ import javax.sql.DataSource;
 /**
  * 本域数据源装配（对齐 z-biz / z-trade 各域的写法）。
  *
- * <p>配置键名模式：{@code z.base.db.watermark.*}（{@code ModuleDataSourceTemplate} 的权威前缀常量在这），
+ * <p>配置键名模式：{@code z.base.db.security-watermark.*}（{@code ModuleDataSourceTemplate} 的权威前缀常量在这），
  * 缺省回落到 {@code z.base.db.default.*}。
  *
- * <p>{@code @MapperScan} 把 {@code com.zifang.z.watermark.core.mapper} 下的 Mapper 绑到**本域**的
+ * <p>{@code @MapperScan} 把 {@code com.zifang.z.security.watermark.core.mapper} 下的 Mapper 绑到**本域**的
  * {@code sqlSessionFactoryWatermark} 上 —— 不跟别域共用 sqlSessionFactory，避免跨域 Mapper 互相污染。
  *
- * <p>开发 / 测试口径：显式给 {@code z.base.db.watermark.url}（JDBC URL）时走**直连模式**，
+ * <p>开发 / 测试口径：显式给 {@code z.base.db.security-watermark.url}（JDBC URL）时走**直连模式**，
  * 不套 MySQL 键名模式 —— 本仓验收项（DDL 幂等、接口可路由）就靠它跑在本地 H2 上，
- * **不连生产 RDS**。生产口径仍然是 {@code z.base.db.watermark.*} 键名模式。
+ * **不连生产 RDS**。生产口径仍然是 {@code z.base.db.security-watermark.*} 键名模式。
  *
  * @author zifang
  */
 @Configuration
 @MapperScan(
-        basePackages = "com.zifang.z.watermark.core.mapper",
+        basePackages = "com.zifang.z.security.watermark.core.mapper",
         sqlSessionFactoryRef = "sqlSessionFactoryWatermark"
 )
 public class WatermarkModuleDataSource extends ModuleDataSourceTemplate {
@@ -42,11 +42,11 @@ public class WatermarkModuleDataSource extends ModuleDataSourceTemplate {
      */
     @Bean(name = "dataSourceWatermark")
     public DataSource dataSourceWatermark(Environment env) {
-        String url = env.getProperty("z.base.db.watermark.url");
+        String url = env.getProperty("z.base.db.security-watermark.url");
         if (StringUtils.hasText(url)) {
-            return buildDirectDataSource(env, "z.base.db.watermark", url.trim());
+            return buildDirectDataSource(env, "z.base.db.security-watermark", url.trim());
         }
-        return buildDataSource(env, "watermark");
+        return buildDataSource(env, "security-watermark");
     }
 
     /**
@@ -67,7 +67,7 @@ public class WatermarkModuleDataSource extends ModuleDataSourceTemplate {
     }
 
     /**
-     * 直连模式数据源：显式 JDBC URL（开发 / 测试用；生产走 {@code z.base.db.watermark.*} 键名模式）。
+     * 直连模式数据源：显式 JDBC URL（开发 / 测试用；生产走 {@code z.base.db.security-watermark.*} 键名模式）。
      *
      * @param env    环境
      * @param prefix 配置键前缀

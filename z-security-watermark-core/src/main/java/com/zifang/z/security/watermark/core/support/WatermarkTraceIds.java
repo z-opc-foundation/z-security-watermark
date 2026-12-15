@@ -1,4 +1,4 @@
-package com.zifang.z.watermark.core.support;
+package com.zifang.z.security.watermark.core.support;
 
 import java.security.SecureRandom;
 

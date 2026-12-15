@@ -1,4 +1,4 @@
-package com.zifang.z.watermark.core.domain;
+package com.zifang.z.security.watermark.core.domain;
 
 /**
  * 水印载荷（要写进内容里的信息）。

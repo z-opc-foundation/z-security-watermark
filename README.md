@@ -1,4 +1,4 @@
-# z-watermark
+# z-security-watermark
 
 > **水印引擎** —— 显式文字 / 图片隐写 / 盲水印溯源，三种技术成对提供「打 + 验」。
 > 边界一句话：**只做「怎么打、怎么验」，不决定何时打、不存台账。**
@@ -12,11 +12,11 @@
 | 项 | 值 |
 |---|---|
 | 层 | L3 能力仓（可被 Maven Central 口径消费；**本轮不发制品**） |
-| 坐标 | `io.github.yuku123:z-watermark`，版本 `1.0.0` |
+| 坐标 | `io.github.yuku123:z-security-watermark`，版本 `1.0.0` |
 | parent | `io.github.yuku123:z-boot-parent:1.2.2`（Java 17 / Spring Boot 3.3.13 火车） |
-| 包名 | `com.zifang.z.watermark.core.*` |
+| 包名 | `com.zifang.z.security.watermark.core.*` |
 | 端口 | 8096 |
-| 模块 | `z-watermark-core` · `z-watermark-starter` · `z-watermark-web` |
+| 模块 | `z-security-watermark-core` · `z-security-watermark-starter` · `z-security-watermark-web` |
 
 ## 🎯 能力清单
 
@@ -72,21 +72,21 @@ JPEG 有损压缩会把 LSB 噪点全冲掉 ⇒ **水印必丢**。PNG 无损 �
 ## 🏗️ 项目结构
 
 ```
-z-watermark/
+z-security-watermark/
 ├── pom.xml
-├── z-watermark-core/
-│   └── src/main/java/com/zifang/z/watermark/core/
+├── z-security-watermark-core/
+│   └── src/main/java/com/zifang/z/security/watermark/core/
 │       ├── domain/    WatermarkPayload · WatermarkType · WatermarkTrace（溯源台账条目）
 │       ├── spi/       Watermarker（embed / extract / type 成对）
 │       │              WatermarkTraceRecorder · WatermarkTraceQuery · WatermarkTraceUnavailableException
 │       ├── support/   WatermarkTraceIds（13 字符短追踪码）
 │       └── service/   WatermarkService（门面，含 embedTraced / trace）
 │                      · VisibleTextWatermarker · ImageStegoWatermarker · BlindTextWatermarker
-├── z-watermark-starter/
-│   └── src/main/java/com/zifang/z/watermark/starter/config/
+├── z-security-watermark-starter/
+│   └── src/main/java/com/zifang/z/security/watermark/starter/config/
 │       └── WatermarkStarterAutoConfiguration   引擎装配（仅此一处）：ObjectProvider 惰性接溯源 SPI
-└── z-watermark-web/
-    └── src/main/java/com/zifang/z/watermark/web/
+└── z-security-watermark-web/
+    └── src/main/java/com/zifang/z/security/watermark/web/
         ├── client/    AuditTraceHttpClient（跨域落台账 + 反查，实现两个溯源 SPI）
         ├── config/    WatermarkAutoConfiguration（只管部署关切：SPI bean + 数据源 + 健康检查）
         │              · WatermarkModuleDataSource · WatermarkHealthIndicator
@@ -101,9 +101,9 @@ z-watermark/
 
 ```bash
 export JAVA_HOME=/Users/zifang/Library/Java/JavaVirtualMachines/corretto-17.0.19/Contents/Home
-mvn -f z-watermark-core/pom.xml test       # 31 例
-mvn -f z-watermark-starter/pom.xml test    # 3 例
-mvn -f z-watermark-web/pom.xml test        # 15 例
+mvn -f z-security-watermark-core/pom.xml test       # 31 例
+mvn -f z-security-watermark-starter/pom.xml test    # 3 例
+mvn -f z-security-watermark-web/pom.xml test        # 15 例
 ```
 
 > **CI**：push / PR 自动跑 GitHub Actions（`.github/workflows/ci.yml`：JDK 17 + `mvn -B -ntp verify`）。
@@ -149,7 +149,7 @@ embed ⇒ POST 落台账 ⇒ extract ⇒ GET 反查命中、幂等只留一条�
 - [`_doc/001_arch/`](_doc/001_arch/) — 架构与不变式：
   - [`00-overview.md`](_doc/001_arch/00-overview.md) — 总体设计（三种技术不可互换对照、`Watermarker` SPI 扩展位、PNG/LSB/容量等八条不变式、已知边界）。
 - [`_doc/002_deploy/`](_doc/002_deploy/) — 部署与运行：
-  - [`00-deploy.md`](_doc/002_deploy/00-deploy.md) — 端口 8096、`Z_WATERMARK_*` 环境变量、`z.base.db.watermark.*` 键名模式、建表口径（本仓无 DDL）、构建验证与运行期注意。
+  - [`00-deploy.md`](_doc/002_deploy/00-deploy.md) — 端口 8096、`Z_SECURITY_WATERMARK_*` 环境变量、`z.base.db.security-watermark.*` 键名模式、建表口径（本仓无 DDL）、构建验证与运行期注意。
 - [`_doc/005_testing/`](_doc/005_testing/) — 验收复跑：
   - [`001_验收复跑.md`](_doc/005_testing/001_验收复跑.md) — 五仓复跑命令、实测读数、已知边界与生产执行清单。
 
@@ -220,7 +220,7 @@ embed ⇒ POST 落台账 ⇒ extract ⇒ GET 反查命中、幂等只留一条�
 | [z-util](https://github.com/z-opc-foundation/z-util) | 底层 Java 工具库——89 个模块 POM，Java 8/17 口径，按需引用按需升级 |
 | [z-vector](https://github.com/z-opc-foundation/z-vector) | 自研 Java 向量数据库——嵌入式+可独立部署，ANN+Payload 过滤，兼容 Qdrant REST |
 | [z-voice-demo](https://github.com/z-opc-foundation/z-voice-demo) | 语音链路 demo——流式识别→kernel LLM→流式 TTS→可打断 的契约验证实现 |
-| [z-watermark](https://github.com/z-opc-foundation/z-watermark) | 水印引擎——显式文字/图片隐写/盲水印，三种技术成对「打+验」 **（本仓）** |
+| [z-security-watermark](https://github.com/z-opc-foundation/z-security-watermark) | 水印引擎——显式文字/图片隐写/盲水印，三种技术成对「打+验」 **（本仓）** |
 | [z-webide](https://github.com/z-opc-foundation/z-webide) | 企业级 WebIDE 后端——Git 仓/共享目录秒变 code-server 实例，全生命周期管理 |
 | [z-wf](https://github.com/z-opc-foundation/z-wf) | 自研流程引擎——不依赖 Camunda/Flowable，定义层与运行时全自研 |
 

@@ -48,7 +48,7 @@ export default function LoginPage({mockAuth} = {}) {
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                         color: '#fff', fontSize: 24, fontWeight: 700,
                     }}>z</div>
-                    <div style={{ fontSize: 18, fontWeight: 600, color: '#0f172a' }}>z-watermark 水印 管理台</div>
+                    <div style={{ fontSize: 18, fontWeight: 600, color: '#0f172a' }}>z-security-watermark 水印 管理台</div>
                 </div>
                 <Form onFinish={handleSubmit} size="large">
                     <Form.Item name="username" rules={[{ required: true, message: '请输入用户名' }]}>

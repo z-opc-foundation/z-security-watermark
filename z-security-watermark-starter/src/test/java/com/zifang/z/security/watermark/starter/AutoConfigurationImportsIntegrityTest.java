@@ -1,4 +1,4 @@
-package com.zifang.z.watermark.starter;
+package com.zifang.z.security.watermark.starter;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

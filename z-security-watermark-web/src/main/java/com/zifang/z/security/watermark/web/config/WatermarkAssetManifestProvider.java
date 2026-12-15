@@ -1,4 +1,4 @@
-package com.zifang.z.watermark.web.config;
+package com.zifang.z.security.watermark.web.config;
 
 import com.zifang.ctc.common.spi.asset.AssetManifestProvider;
 import com.zifang.ctc.common.spi.asset.AssetMenu;
@@ -16,7 +16,7 @@ public class WatermarkAssetManifestProvider implements AssetManifestProvider {
 
     @Override
     public String domainCode() {
-        return "z-watermark";
+        return "z-security-watermark";
     }
 
     @Override
@@ -27,7 +27,7 @@ public class WatermarkAssetManifestProvider implements AssetManifestProvider {
     @Override
     public List<AssetMenu> menus() {
         List<AssetMenu> menus = new ArrayList<>();
-        menus.add(new AssetMenu("z-watermark-root", "水印中心", null, null, 10));
+        menus.add(new AssetMenu("z-security-watermark-root", "水印中心", null, null, 10));
         return menus;
     }
 

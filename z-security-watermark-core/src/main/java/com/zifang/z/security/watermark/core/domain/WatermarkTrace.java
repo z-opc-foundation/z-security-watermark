@@ -1,4 +1,4 @@
-package com.zifang.z.watermark.core.domain;
+package com.zifang.z.security.watermark.core.domain;
 
 import java.util.LinkedHashMap;
 import java.util.Map;

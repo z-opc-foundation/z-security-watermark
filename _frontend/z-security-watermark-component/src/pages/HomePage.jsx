@@ -25,7 +25,7 @@ export default function HomePage() {
                         欢迎{user?.name ? `，${user.name}` : ''}
                     </Title>
                     <Paragraph style={{ color: 'rgba(255,255,255,0.85)', margin: 0 }}>
-                        z-watermark 水印 管理台
+                        z-security-watermark 水印 管理台
                     </Paragraph>
                     {user?.role && (
                         <Tag style={{ marginTop: 8, background: 'rgba(255,255,255,0.2)', color: '#fff', border: 'none' }}>{user.role}</Tag>

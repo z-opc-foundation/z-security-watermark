@@ -5,7 +5,7 @@ import {safeEmptyOutDir} from '../../build-tools/safe-vite-plugin.mjs'
 export default defineConfig({
     plugins: [safeEmptyOutDir(), react()],
     resolve: {dedupe: ['react', 'react-dom', 'react-router-dom', 'antd', '@ant-design/icons', 'axios'],
-        alias: process.env.LOCAL_SIBLINGS === '1' ? {'@yuku123/z-watermark-component': '../z-watermark-component/src'} : {}},
+        alias: process.env.LOCAL_SIBLINGS === '1' ? {'@yuku123/z-security-watermark-component': '../z-security-watermark-component/src'} : {}},
     server: {
         port: 3039,
         fs: {allow: ['..']},

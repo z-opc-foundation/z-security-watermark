@@ -1,13 +1,13 @@
-package com.zifang.z.watermark.core.spi;
+package com.zifang.z.security.watermark.core.spi;
 
-import com.zifang.z.watermark.core.domain.WatermarkTrace;
+import com.zifang.z.security.watermark.core.domain.WatermarkTrace;
 
 /**
  * 水印溯源写入出口（SPI）。
  *
  * <p><b>为什么定 SPI 而不直接依赖 z-audit</b>：组织口径是「跨域交互走 HTTP 边界，
- * 不把别人的 jar 拖进本仓上下文」。若 z-watermark-core 直接依赖 z-audit-core，
- * 两个能力仓就绑死了（改 z-audit 的模型会连带 z-watermark 编译失败），
+ * 不把别人的 jar 拖进本仓上下文」。若 z-security-watermark-core 直接依赖 z-audit-core，
+ * 两个能力仓就绑死了（改 z-audit 的模型会连带 z-security-watermark 编译失败），
  * 且本仓的「单仓可装配」属性被破坏。
  * ⇒ 本仓只定**接口**，由 web 层用 HTTP 调 z-audit 实现。
  *

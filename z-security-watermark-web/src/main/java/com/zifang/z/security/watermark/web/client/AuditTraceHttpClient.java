@@ -1,9 +1,9 @@
-package com.zifang.z.watermark.web.client;
+package com.zifang.z.security.watermark.web.client;
 
-import com.zifang.z.watermark.core.domain.WatermarkTrace;
-import com.zifang.z.watermark.core.spi.WatermarkTraceQuery;
-import com.zifang.z.watermark.core.spi.WatermarkTraceRecorder;
-import com.zifang.z.watermark.core.spi.WatermarkTraceUnavailableException;
+import com.zifang.z.security.watermark.core.domain.WatermarkTrace;
+import com.zifang.z.security.watermark.core.spi.WatermarkTraceQuery;
+import com.zifang.z.security.watermark.core.spi.WatermarkTraceRecorder;
+import com.zifang.z.security.watermark.core.spi.WatermarkTraceUnavailableException;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
@@ -73,7 +73,7 @@ public class AuditTraceHttpClient implements WatermarkTraceRecorder, WatermarkTr
             return true;
         } catch (RestClientException e) {
             // ⚠ 写失败不外抛（SPI 契约）：台账是辅链路，打水印是主链路。
-            System.err.println("[z-watermark] 溯源台账写入失败（traceId=" + trace.getTraceId()
+            System.err.println("[z-security-watermark] 溯源台账写入失败（traceId=" + trace.getTraceId()
                     + "）：" + e.getMessage());
             return false;
         }

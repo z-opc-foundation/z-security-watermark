@@ -6,12 +6,12 @@
 
     <parent>
         <groupId>io.github.yuku123</groupId>
-        <artifactId>z-watermark</artifactId>
+        <artifactId>z-security-watermark</artifactId>
         <version>${revision}</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
-    <artifactId>z-watermark-core</artifactId>
+    <artifactId>z-security-watermark-core</artifactId>
     <name>水印引擎 :: core</name>
     <packaging>jar</packaging>
 

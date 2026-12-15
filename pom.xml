@@ -20,14 +20,14 @@
     </parent>
 
     <groupId>io.github.yuku123</groupId>
-    <artifactId>z-watermark</artifactId>
+    <artifactId>z-security-watermark</artifactId>
     <version>${revision}</version>
     <packaging>pom</packaging>
 
     <name>水印引擎 :: root</name>
     <description>水印引擎：显式文字/图片水印 + 图片隐写（LSB）+ 盲水印溯源（traceId 盲水印）</description>
 
-    <url>https://github.com/z-opc-foundation/z-watermark</url>
+    <url>https://github.com/z-opc-foundation/z-security-watermark</url>
     <licenses>
         <license>
             <name>Apache License, Version 2.0</name>
@@ -49,17 +49,17 @@
         </developer>
     </developers>
     <scm>
-        <connection>scm:git:https://github.com/z-opc-foundation/z-watermark.git</connection>
-        <developerConnection>scm:git:git@github.com:z-opc-foundation/z-watermark.git</developerConnection>
-        <url>https://github.com/z-opc-foundation/z-watermark</url>
+        <connection>scm:git:https://github.com/z-opc-foundation/z-security-watermark.git</connection>
+        <developerConnection>scm:git:git@github.com:z-opc-foundation/z-security-watermark.git</developerConnection>
+        <url>https://github.com/z-opc-foundation/z-security-watermark</url>
         <tag>HEAD</tag>
     </scm>
 
     <modules>
-        <module>z-watermark-core</module>
+        <module>z-security-watermark-core</module>
         <!-- starter = 引擎装配（宿主嵌入用，无 web / 健康检查 / 数据源包袱）；web = 管控面部署。 -->
-        <module>z-watermark-starter</module>
-        <module>z-watermark-web</module>
+        <module>z-security-watermark-starter</module>
+        <module>z-security-watermark-web</module>
     </modules>
 
     <properties>
@@ -86,17 +86,17 @@
             <!-- 自家 reactor 坐标钉本仓版本（写 ${revision}）。 -->
             <dependency>
                 <groupId>io.github.yuku123</groupId>
-                <artifactId>z-watermark</artifactId>
+                <artifactId>z-security-watermark</artifactId>
                 <version>${revision}</version>
             </dependency>
             <dependency>
                 <groupId>io.github.yuku123</groupId>
-                <artifactId>z-watermark-core</artifactId>
+                <artifactId>z-security-watermark-core</artifactId>
                 <version>${revision}</version>
             </dependency>
             <dependency>
                 <groupId>io.github.yuku123</groupId>
-                <artifactId>z-watermark-web</artifactId>
+                <artifactId>z-security-watermark-web</artifactId>
                 <version>${revision}</version>
             </dependency>
             <dependency>

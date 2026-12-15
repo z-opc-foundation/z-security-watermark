@@ -1,18 +1,18 @@
-package com.zifang.z.watermark.starter.config;
+package com.zifang.z.security.watermark.starter.config;
 
-import com.zifang.z.watermark.core.service.WatermarkService;
-import com.zifang.z.watermark.core.spi.WatermarkTraceQuery;
-import com.zifang.z.watermark.core.spi.WatermarkTraceRecorder;
+import com.zifang.z.security.watermark.core.service.WatermarkService;
+import com.zifang.z.security.watermark.core.spi.WatermarkTraceQuery;
+import com.zifang.z.security.watermark.core.spi.WatermarkTraceRecorder;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.annotation.Bean;
 
 /**
- * z-watermark <b>starter 自动装配</b>（引擎装配，M2 #23 starter 拆分）。
+ * z-security-watermark <b>starter 自动装配</b>（引擎装配，M2 #23 starter 拆分）。
  *
  * <p><b>定位</b>：只把<b>引擎</b>（{@link WatermarkService}）装配进宿主应用。宿主只需把
- * {@code z-watermark-starter} 放进 classpath 即可零手工接线。
+ * {@code z-security-watermark-starter} 放进 classpath 即可零手工接线。
  *
  * <p><b>溯源出口走 SPI，不由本 starter 硬接</b>：水印的溯源能力靠
  * {@link WatermarkTraceRecorder} / {@link WatermarkTraceQuery} 两个 SPI。
@@ -25,7 +25,7 @@ import org.springframework.context.annotation.Bean;
  *
  * <p>⚠️ <b>为什么不用 {@code @Value} 硬读一个「审计基址」配置</b>：那样会把「溯源后端是 HTTP 服务」
  * 这个**部署事实**焊进引擎装配。SPI 让宿主自己决定后端形态（HTTP / 直写库 / 消息队列都行）。
- * 独立服务形态（{@code z-watermark-web}）就是靠提供 {@code AuditTraceHttpClient} 这个 SPI 实现来接 z-audit 的。
+ * 独立服务形态（{@code z-security-watermark-web}）就是靠提供 {@code AuditTraceHttpClient} 这个 SPI 实现来接 z-audit 的。
  *
  * <p><b>让位口径</b>：{@code @ConditionalOnMissingBean} ⇒ 宿主自己装配了 {@code WatermarkService}
  * （比如想加自定义水印算法）时本装配让位。

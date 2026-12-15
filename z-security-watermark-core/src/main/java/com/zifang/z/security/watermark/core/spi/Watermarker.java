@@ -1,7 +1,7 @@
-package com.zifang.z.watermark.core.spi;
+package com.zifang.z.security.watermark.core.spi;
 
-import com.zifang.z.watermark.core.domain.WatermarkPayload;
-import com.zifang.z.watermark.core.domain.WatermarkType;
+import com.zifang.z.security.watermark.core.domain.WatermarkPayload;
+import com.zifang.z.security.watermark.core.domain.WatermarkType;
 
 /**
  * 水印算法 SPI —— 打水印与验水印的一对能力。
