@@ -5,6 +5,7 @@ import com.zifang.z.security.watermark.core.spi.WatermarkTraceQuery;
 import com.zifang.z.security.watermark.core.spi.WatermarkTraceRecorder;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
+import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.annotation.Bean;
 
@@ -35,6 +36,7 @@ import org.springframework.context.annotation.Bean;
  * @author zifang
  */
 @AutoConfiguration
+@AutoConfigureAfter(name = "com.zifang.z.security.starter.config.SecurityStarterAutoConfiguration")
 public class WatermarkStarterAutoConfiguration {
 
     /**
