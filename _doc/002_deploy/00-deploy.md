@@ -42,12 +42,12 @@ z.base.db.security-watermark.password=
 ## 3. 建表
 
 **本仓无 DDL**：水印是无状态的「打 + 验」变换，不落库。安全线真正要建表的是
-z-audit（哈希链台账 + 锚点）与 z-security（策略台账），两者的 `init.sql` 在各自仓的
+z-security-audit（哈希链台账 + 锚点）与 z-security（策略台账），两者的 `init.sql` 在各自仓的
 `_doc/002_deploy/`，属**人工执行动作**——清单见
 [`_doc/005_testing/001_验收复跑.md`](_doc/005_testing/001_验收复跑.md) §4。
 
 M2 打通溯源台账后本仓才会需要「打水印 ↔ 追踪码」的关联表；
-**z-audit 是 `z_audit_event` 的唯一权威写者**（哈希链要求单写者），本域不自己写那张表。
+**z-security-audit 是 `z_audit_event` 的唯一权威写者**（哈希链要求单写者），本域不自己写那张表。
 
 ## 4. 构建与验证
 

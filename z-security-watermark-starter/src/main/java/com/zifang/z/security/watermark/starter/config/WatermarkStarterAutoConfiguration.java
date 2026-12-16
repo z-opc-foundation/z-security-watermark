@@ -25,7 +25,7 @@ import org.springframework.context.annotation.Bean;
  *
  * <p>⚠️ <b>为什么不用 {@code @Value} 硬读一个「审计基址」配置</b>：那样会把「溯源后端是 HTTP 服务」
  * 这个**部署事实**焊进引擎装配。SPI 让宿主自己决定后端形态（HTTP / 直写库 / 消息队列都行）。
- * 独立服务形态（{@code z-security-watermark-web}）就是靠提供 {@code AuditTraceHttpClient} 这个 SPI 实现来接 z-audit 的。
+ * 独立服务形态（{@code z-security-watermark-web}）就是靠提供 {@code AuditTraceHttpClient} 这个 SPI 实现来接 z-security-audit 的。
  *
  * <p><b>让位口径</b>：{@code @ConditionalOnMissingBean} ⇒ 宿主自己装配了 {@code WatermarkService}
  * （比如想加自定义水印算法）时本装配让位。

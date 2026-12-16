@@ -67,7 +67,7 @@ z-security-watermark/
 
 | 边界 | 影响 | 状态 |
 |---|---|---|
-| 水印台账缺失 | 打水印 ↔ 追踪码的关联要回查 z-audit | ❌ M2，需与 z-audit 打通 |
+| 水印台账缺失 | 打水印 ↔ 追踪码的关联要回查 z-security-audit | ❌ M2，需与 z-security-audit 打通 |
 | 盲水印不带操作人/单号 | 只回答「属于哪条追踪码」 | 溯源靠 traceId 回查台账 |
 | 不做 PNG ⇄ JPEG 转换 | 有损格式无法承载 LSB | 刻意不做 |
 
@@ -75,4 +75,4 @@ z-security-watermark/
 
 - 端口 / 环境变量 / 构建验证：[`_doc/002_deploy/00-deploy.md`](_doc/002_deploy/00-deploy.md)
 - 复跑与实测读数：[`_doc/005_testing/001_验收复跑.md`](_doc/005_testing/001_验收复跑.md)
-- 留痕侧口径：z-audit [`_doc/001_arch/00-overview.md`](../../../z-audit/_doc/001_arch/00-overview.md)
+- 留痕侧口径：z-security-audit [`_doc/001_arch/00-overview.md`](../../../z-security-audit/_doc/001_arch/00-overview.md)

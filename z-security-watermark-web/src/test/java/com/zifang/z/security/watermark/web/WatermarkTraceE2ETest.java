@@ -33,7 +33,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *   <li>反查端点：台账不可用 ⇒ 503。</li>
  * </ol>
  *
- * <p>⚠ 本测试**不连真 z-audit**（那要起两个服务）⇒
+ * <p>⚠ 本测试**不连真 z-security-audit**（那要起两个服务）⇒
  * 审计域基址指向一个**不存在的端口** ⇒ 台账必然不可用 ⇒
  * 正好用来验「台账挂了时的降级口径」：
  * 打水印照常成功、明确标出缺口、反查返回 503 而不是 404。

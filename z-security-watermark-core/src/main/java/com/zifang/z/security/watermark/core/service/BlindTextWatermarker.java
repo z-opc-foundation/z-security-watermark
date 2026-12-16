@@ -31,7 +31,7 @@ import java.util.List;
  * 一个 N 词的段落只有 N-1 个间隔，N=60 的段落也只有 118 比特，
  * 塞不下完整的 {@code operatorId|tenantId|bizNo|traceId|timestamp} 文本载荷。
  * 所以盲水印只回答一个问题：**「这份内容属于哪条追踪码」**。
- * 完整上下文（操作人 / 单号 / 时间）用 traceId 回查<b>追踪码台账</b>（z-audit 侧）还原。
+ * 完整上下文（操作人 / 单号 / 时间）用 traceId 回查<b>追踪码台账</b>（z-security-audit 侧）还原。
  * 这正是盲水印的定位：**载荷小、抗破坏、可反查**。
  *
  * <p><b>局限（必须写进文档）</b>：文档太短（词少）装不下载荷 ⇒ 嵌入失败返回原文。
@@ -118,7 +118,7 @@ public class BlindTextWatermarker implements Watermarker {
      * 加 2 字节头共 16 字节 = 128 比特 ⇒ 需要 64 个词间隔。
      *
      * <p>代价：盲水印**不带操作人与单号** —— 它只回答「这份内容是哪条追踪码的」，
-     * 溯源时拿 traceId 回查<b>追踪码台账</b>（z-audit 侧）还原完整上下文。
+     * 溯源时拿 traceId 回查<b>追踪码台账</b>（z-security-audit 侧）还原完整上下文。
      */
     private static byte[] compactPayload(WatermarkPayload payload) {
         byte[] trace = payload.getTraceId() == null

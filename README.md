@@ -3,7 +3,7 @@
 > **水印引擎** —— 显式文字 / 图片隐写 / 盲水印溯源，三种技术成对提供「打 + 验」。
 > 边界一句话：**只做「怎么打、怎么验」，不决定何时打、不存台账。**
 
-安全线四层能力栈的溯源层。同族：`z-security-sense` · `z-mask` · `z-audit` · `z-security`（编排）。
+安全线四层能力栈的溯源层。同族：`z-security-sense` · `z-security-mask` · `z-security-audit` · `z-security`（编排）。
 
 立项文档：lead `002_项目需求/001_特性需求/015_z-security_数据安全线`。
 
@@ -33,7 +33,7 @@
 | **★ 溯源闭环**（`embedTraced` = 打 + 验 + 落台账） | ✅ M2 #22 | `service/WatermarkService#embedTraced` |
 | **★ 追踪码短码生成**（13 字符，盲水印容量约束） | ✅ M2 #22 | `support/WatermarkTraceIds` |
 | **★ 三态反查**（查到 / 台账没有 / 台账不可用） | ✅ M2 #22 | `service/WatermarkService#trace` → `TraceLookupResult` |
-| **★ 跨域 HTTP 出口**（落 z-audit + 反查） | ✅ M2 #22 | `web/client/AuditTraceHttpClient` |
+| **★ 跨域 HTTP 出口**（落 z-security-audit + 反查） | ✅ M2 #22 | `web/client/AuditTraceHttpClient` |
 | 图片格式转换（PNG ⇄ JPEG） | ❌ | 有损压缩会冲掉 LSB，**不做** |
 
 ## 🔑 三种技术的定位（不可互换）
@@ -62,7 +62,7 @@ JPEG 有损压缩会把 LSB 噪点全冲掉 ⇒ **水印必丢**。PNG 无损 �
 > 完整文本载荷 `op|tenant|biz|trace|ts` = 56 字节 = **464 bit** ⇒ **装不下**。
 >
 > ⇒ 盲水印只带 **traceId**（变长字节）+ 2 字节头，**不带操作人与单号** ——
-> 溯源时拿 traceId 回查**追踪码台账**（z-audit 侧）还原完整上下文。
+> 溯源时拿 traceId 回查**追踪码台账**（z-security-audit 侧）还原完整上下文。
 >
 > 这正是盲水印的定位：**载荷小、抗破坏、可反查**。
 >
@@ -165,7 +165,7 @@ embed ⇒ POST 落台账 ⇒ extract ⇒ GET 反查命中、幂等只留一条�
 | [z-agent](https://github.com/z-opc-foundation/z-agent) | 云端 Agent 平台的库与 starter——ReAct/Plan 实现 + 注册中心 + REST 网关 + 只读控制面 |
 | [z-agent-kernel](https://github.com/z-opc-foundation/z-agent-kernel) | Agent 框架基座——消息/工具/记忆/provider/会话 SPI + 轻量默认实现（纯 POJO 无 Spring） |
 | [z-asset](https://github.com/z-opc-foundation/z-asset) | 企业资产台账——实物设备全生命周期 + 域名/证书/许可到期提醒 |
-| [z-audit](https://github.com/z-opc-foundation/z-audit) | 审计与合规留痕——事件模型 + 哈希链 + 事件出口 SPI + 留存期策略 |
+| [z-security-audit](https://github.com/z-opc-foundation/z-security-audit) | 审计与合规留痕——事件模型 + 哈希链 + 事件出口 SPI + 留存期策略 |
 | [z-biz](https://github.com/z-opc-foundation/z-biz) | 商务外壳域——客户/合同/票据/对账四聚合 |
 | [z-biz-erp](https://github.com/z-opc-foundation/z-biz-erp) | 进销存 ERP——商品/客商/采购/销售/库存流水/应收应付核销（z-biz 业务线） |
 | [z-security](https://github.com/z-opc-foundation/z-security) | 业务数据安全防护入口——场景化策略注册 + 安全线四段流水线对外编排 |
@@ -191,7 +191,7 @@ embed ⇒ POST 落台账 ⇒ extract ⇒ GET 反查命中、幂等只留一条�
 | [z-llm-agent](https://github.com/z-opc-foundation/z-llm-agent) | CLI Agent 服务化——把本机 CLI agent（CC/Hermes/Qoder 等）暴露成 OpenAI 兼容对话 API |
 | [z-llm-gateway](https://github.com/z-opc-foundation/z-llm-gateway) | LLM 网关——OpenAI/Anthropic 双协议面 + 多 vendor 凭据池、限流与 token 记账 |
 | [z-llm-msghub](https://github.com/z-opc-foundation/z-llm-msghub) | msgHub 中心消息路由——WebSocket 中心枢纽 + Agent 侧客户端 SDK |
-| [z-mask](https://github.com/z-opc-foundation/z-mask) | 脱敏与遮蔽引擎——按敏感命中位置遮蔽，策略即数据 |
+| [z-security-mask](https://github.com/z-opc-foundation/z-security-mask) | 脱敏与遮蔽引擎——按敏感命中位置遮蔽，策略即数据 |
 | [z-mcp](https://github.com/z-opc-foundation/z-mcp) | MCP 服务端 + 上游聚合网关——Java 8 手写协议层，Spring Boot 自动装配 |
 | [z-meta](https://github.com/z-opc-foundation/z-meta) | 元数据管理平台——租户/应用/接口清单登记 + @BizModel 业务模型采集 |
 | [z-mill](https://github.com/z-opc-foundation/z-mill) | 资料磨坊——全格式文档转 Markdown/JSON/纯文本/HTML（对标 MinerU） |

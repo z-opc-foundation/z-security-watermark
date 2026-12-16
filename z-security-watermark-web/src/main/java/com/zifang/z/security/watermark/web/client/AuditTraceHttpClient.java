@@ -14,9 +14,9 @@ import java.util.Map;
 /**
  * ★ 审计域 HTTP 客户端（M2 #22 —— 跨域落台账 + 反查）。
  *
- * <p><b>为什么走 HTTP 而不直接依赖 z-audit-core</b>：组织口径是
+ * <p><b>为什么走 HTTP 而不直接依赖 z-security-audit-core</b>：组织口径是
  * 「跨域交互走 HTTP 边界，不把别人的 jar 拖进本仓上下文」。
- * 加上**哈希链必须单写者** —— {@code z_audit_event} 表的权威写者是 z-audit 服务，
+ * 加上**哈希链必须单写者** —— {@code z_audit_event} 表的权威写者是 z-security-audit 服务，
  * 若本仓自己写库就是第二个写者 ⇒ 两条链分叉 ⇒ 链校验必然报断。
  *
  * <p><b>★ 三态口径（查询侧）</b>：

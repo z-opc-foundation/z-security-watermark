@@ -11,7 +11,7 @@ import java.util.Map;
  * 操作人 / 租户 / 单号 / 时间都要**回查台账**才能还原。
  * 本类就是那条台账的条目模型。
  *
- * <p><b>⚠️ 本类与 z-audit 的 {@code AuditEvent} 是两件事</b>：
+ * <p><b>⚠️ 本类与 z-security-audit 的 {@code AuditEvent} 是两件事</b>：
  * <ul>
  *   <li>{@code WatermarkTrace} = 水印域自己的台账条目（「我给谁打了什么水印」）；</li>
  *   <li>{@code AuditEvent} = 审计域的哈希链事件（「发生过什么动作，可验不可篡改」）。</li>

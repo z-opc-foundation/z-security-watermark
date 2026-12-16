@@ -32,12 +32,12 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * ★★ z-security-watermark ↔ z-audit **真实 HTTP 往返闭环**（M2 #22）。
+ * ★★ z-security-watermark ↔ z-security-audit **真实 HTTP 往返闭环**（M2 #22）。
  *
  * <p><b>为什么必须单独测这一段</b>：本仓已有的
  * {@link WatermarkTraceE2ETest} 把审计域基址指向一个**没人监听的端口**
  * ⇒ 它验的是「台账挂了时的降级口径」（503 而不是 404）。
- * 而 {@code z-audit-web} 那边验的是「本域自己写库 + 自己反查」。
+ * 而 {@code z-security-audit-web} 那边验的是「本域自己写库 + 自己反查」。
  * <b>中间那一段 —— 「水印域的 HTTP 客户端」与「审计域的 HTTP 端点」之间的契约 ——
  * 没人验过</b>：
  * <ul>
@@ -53,7 +53,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * （POST 写入 + eventId 幂等 / GET 三态），然后让真实的
  * {@link AuditTraceHttpClient} 打过去 ⇒ 验完整往返。
  *
- * <p>⚠️ 服务端用内存 Map 而不是真库 —— 真库落库由 z-audit-web 的
+ * <p>⚠️ 服务端用内存 Map 而不是真库 —— 真库落库由 z-security-audit-web 的
  * {@code AuditTraceApiE2ETest} 负责（那边直接查表验证）。
  * 本测试负责的是**两域之间的 HTTP 契约**，两段各管各的，不重复。
  *
