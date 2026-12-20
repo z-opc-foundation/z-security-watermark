@@ -1,5 +1,6 @@
 package com.zifang.z.security.watermark.web.client;
 
+import com.zifang.util.core.lang.StringUtil;
 import com.zifang.z.security.watermark.core.domain.WatermarkTrace;
 import com.zifang.z.security.watermark.core.spi.WatermarkTraceQuery;
 import com.zifang.z.security.watermark.core.spi.WatermarkTraceRecorder;
@@ -108,13 +109,13 @@ public class AuditTraceHttpClient implements WatermarkTraceRecorder, WatermarkTr
                 return null;
             }
             WatermarkTrace result = new WatermarkTrace();
-            result.setTraceId(asString(trace.get("traceId")));
-            result.setEventId(asString(trace.get("eventId")));
-            result.setOperatorId(asString(trace.get("operatorId")));
-            result.setTenantId(asString(trace.get("tenantId")));
-            result.setBizNo(asString(trace.get("bizNo")));
-            result.setWatermarkType(asString(trace.get("watermarkType")));
-            result.setRemark(asString(trace.get("remark")));
+            result.setTraceId(StringUtil.toString(trace.get("traceId")));
+            result.setEventId(StringUtil.toString(trace.get("eventId")));
+            result.setOperatorId(StringUtil.toString(trace.get("operatorId")));
+            result.setTenantId(StringUtil.toString(trace.get("tenantId")));
+            result.setBizNo(StringUtil.toString(trace.get("bizNo")));
+            result.setWatermarkType(StringUtil.toString(trace.get("watermarkType")));
+            result.setRemark(StringUtil.toString(trace.get("remark")));
             Object occurredAt = trace.get("occurredAt");
             if (occurredAt instanceof Number) {
                 result.setOccurredAt(((Number) occurredAt).longValue());
@@ -130,11 +131,6 @@ public class AuditTraceHttpClient implements WatermarkTraceRecorder, WatermarkTr
     @Override
     public String name() {
         return "audit-http";
-    }
-
-    /** 取值转字符串。 */
-    private static String asString(Object value) {
-        return value == null ? null : String.valueOf(value);
     }
 
     /**
