@@ -75,4 +75,4 @@ z-security-watermark/
 
 - 端口 / 环境变量 / 构建验证：[`_doc/002_deploy/00-deploy.md`](_doc/002_deploy/00-deploy.md)
 - 复跑与实测读数：[`_doc/005_testing/001_验收复跑.md`](_doc/005_testing/001_验收复跑.md)
-- 留痕侧口径：z-security-audit [`_doc/001_arch/00-overview.md`](../../../z-security-audit/_doc/001_arch/00-overview.md)
+- 留痕侧口径：z-security-audit [`_doc/001_arch/00-overview.md`](../../../z-audit/_doc/001_arch/00-overview.md)
