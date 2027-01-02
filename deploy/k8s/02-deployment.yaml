@@ -1,0 +1,76 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: z-security-watermark
+  namespace: z-security-watermark
+  labels:
+    app.kubernetes.io/name: z-security-watermark
+    app.kubernetes.io/part-of: z-opc-foundation
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: z-security-watermark
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: z-security-watermark
+        app.kubernetes.io/part-of: z-opc-foundation
+    spec:
+      containers:
+        - name: z-security-watermark
+          image: z-security-watermark:20270102-83e089d3e0
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 8096
+              protocol: TCP
+          env:
+            - name: SERVER_PORT
+              value: "8096"
+            - name: Z_SECURITY_WATERMARK_SERVER_PORT
+              value: "8096"
+            - name: ZEXT_CONSOLE_URL
+              value: "http://z-ext-admin.z-ext.svc.cluster.local:8888"
+            - name: Z_SECURITY_WATERMARK_DB_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: z-security-watermark-db
+                  key: host
+            - name: Z_SECURITY_WATERMARK_DB_PORT
+              valueFrom:
+                secretKeyRef:
+                  name: z-security-watermark-db
+                  key: port
+            - name: Z_SECURITY_WATERMARK_DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: z-security-watermark-db
+                  key: database
+            - name: Z_SECURITY_WATERMARK_DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: z-security-watermark-db
+                  key: username
+            - name: Z_SECURITY_WATERMARK_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: z-security-watermark-db
+                  key: password
+            - name: Z_SECURITY_WATERMARK_AUDIT_BASE_URL
+              value: "http://z-security-audit.z-security-audit.svc.cluster.local:8097"
+          startupProbe:
+            tcpSocket:
+              port: 8096
+            periodSeconds: 5
+            failureThreshold: 36
+          readinessProbe:
+            tcpSocket:
+              port: 8096
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 8096
+            periodSeconds: 20
+            failureThreshold: 3
